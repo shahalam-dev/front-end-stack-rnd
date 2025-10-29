@@ -1,36 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
-    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-</head>
-<body>
-    <div x-data="{ loading: false }">
-        <button 
-            hx-get="index.php?path=posts/1" 
-            hx-target="#result"
-            hx-indicator="#spinner"
-            @htmx:before-request="loading = true"
-            @htmx:after-request="loading = false"
-            class="px-4 py-2 bg-blue-500 text-white rounded">
-            Load Post 1
-        </button>
+  <head>
+    <title>HTMX + PHP Demo</title>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  </head>
+  <body>
+    <button
+      hx-get="load-message.php"
+      hx-target="#message-box"
+      hx-swap="innerHTML"
+    >
+      Load Message
+    </button>
 
-        <button 
-            hx-get="index.php?path=users/1" 
-            hx-target="#result"
-            hx-indicator="#spinner"
-            @htmx:before-request="loading = true"
-            @htmx:after-request="loading = false"
-            class="px-4 py-2 bg-green-500 text-white rounded ml-2">
-            Load User 1
-        </button>
-
-        <div id="spinner" x-show="loading" style="display: none;">
-            Loading...
-        </div>
-
-        <div id="result" x-show="!loading"></div>
-    </div>
-</body>
+    <div id="message-box">Click the button...</div>
+  </body>
 </html>
