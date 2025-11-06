@@ -24,7 +24,10 @@
       .then(data => user = data as User)
       .catch(err => error = err);
   });
+
+
 </script>
+
 
 <select bind:value={userId}>
   <option value="1">User 1</option>
